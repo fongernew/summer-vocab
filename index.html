@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二年級英文暑假單字任務</title>
+  <link rel="stylesheet" href="styles.css?v=20260617-2">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Summer Vocabulary</p>
+      <h1>二年級英文暑假單字任務</h1>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button" id="printBtn" type="button" title="列印本日任務" aria-label="列印本日任務">⎙</button>
+      <button class="icon-button" id="exportBtn" type="button" title="匯出紀錄" aria-label="匯出紀錄">⇩</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="mission-strip" aria-label="今日任務">
+      <div>
+        <p class="eyebrow">Today Mission</p>
+        <h2>每天一小格，暑假英文不卡關</h2>
+      </div>
+      <div class="mission-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="panel setup-panel" aria-label="學生資料">
+      <label>
+        <span>班級</span>
+        <input id="classInput" autocomplete="organization" placeholder="例如 201">
+      </label>
+      <label>
+        <span>學號</span>
+        <input id="seatInput" inputmode="numeric" placeholder="請輸入學號">
+      </label>
+      <label>
+        <span>姓名</span>
+        <input id="nameInput" autocomplete="name" placeholder="請輸入姓名">
+      </label>
+      <label>
+        <span>開始日</span>
+        <input id="startDateInput" type="date">
+      </label>
+    </section>
+
+    <section class="today-layout">
+      <article class="panel task-panel">
+        <div class="task-head">
+          <div>
+            <p class="eyebrow" id="dateLabel">Day 1</p>
+            <h2 id="taskTitle">第 1 天</h2>
+          </div>
+          <div class="day-stepper" aria-label="切換天數">
+            <button class="icon-button" id="prevDayBtn" type="button" title="前一天" aria-label="前一天">‹</button>
+            <input id="dayInput" type="number" min="1" max="60" value="1" aria-label="天數">
+            <button class="icon-button" id="nextDayBtn" type="button" title="後一天" aria-label="後一天">›</button>
+          </div>
+        </div>
+
+        <div class="word-list" id="dailyWordList" aria-label="本日單字清單"></div>
+
+        <div class="task-toolbar">
+          <button id="hideListBtn" type="button">遮住單字</button>
+          <button id="markAllBtn" type="button">本日全熟</button>
+          <button id="todayBtn" type="button">回到今天</button>
+        </div>
+      </article>
+
+      <aside class="panel progress-panel">
+        <div class="progress-top">
+          <div class="progress-ring" id="progressRing" aria-label="完成進度">
+            <span id="progressNumber">0%</span>
+          </div>
+          <div>
+            <p class="eyebrow">Progress</p>
+            <h2 id="progressText">0 / 60 天</h2>
+          </div>
+        </div>
+
+        <div class="check-list">
+          <label class="check-row">
+            <input id="readCheck" type="checkbox">
+            <span>朗讀三次</span>
+          </label>
+          <label class="check-row">
+            <input id="spellCheck" type="checkbox">
+            <span>完成默寫</span>
+          </label>
+        </div>
+
+        <label class="confidence">
+          <span>熟練度</span>
+          <input id="confidenceInput" type="range" min="1" max="5" value="3">
+          <strong id="confidenceLabel">3</strong>
+        </label>
+
+        <button class="primary-action" id="completeBtn" type="button">完成今天</button>
+        <p class="save-state" id="saveState">尚未完成</p>
+      </aside>
+    </section>
+
+    <section class="work-layout">
+      <article class="panel calendar-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Plan</p>
+            <h2>60 天進度</h2>
+          </div>
+          <span id="streakText">連續 0 天</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="60 天進度表"></div>
+      </article>
+    </section>
+
+    <section class="panel bank-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Vocabulary Bank</p>
+          <h2>全部單字清單</h2>
+        </div>
+        <label class="search-box">
+          <span>搜尋</span>
+          <input id="searchInput" placeholder="輸入單字、片語、L/R 標記">
+        </label>
+      </div>
+      <div class="bank-meta" id="bankMeta">載入中</div>
+      <div class="bank-list" id="bankList" aria-label="全部單字"></div>
+    </section>
+  </main>
+
+  <dialog id="exportDialog">
+    <form method="dialog" class="dialog-body">
+      <h2>匯出完成紀錄</h2>
+      <textarea id="exportText" readonly></textarea>
+      <div class="dialog-actions">
+        <button id="copyExportBtn" type="button">複製</button>
+        <button type="submit">關閉</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=20260617-2"></script>
+</body>
+</html>
